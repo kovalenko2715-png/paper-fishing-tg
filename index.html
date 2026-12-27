@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6e99">
+  <title>Клёвое место — рыбалка в Telegram</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/fish/fish_blue.png">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand">🎣 Клёвое место</div>
+      <div class="resources">
+        <span class="pill" title="Монеты">🪙 <b id="coinsValue">0</b></span>
+        <span class="pill" title="Уровень">⭐ <b id="levelValue">1</b></span>
+      </div>
+    </div>
+    <div class="profile-row">
+      <span id="playerName" class="player-name">Игрок</span>
+      <div class="xp-track" title="Опыт до следующего уровня">
+        <div id="xpFill" class="xp-fill"></div>
+      </div>
+      <span id="xpText" class="xp-text">0 / 80</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== РЫБАЛКА ===================== -->
+    <section id="screen-fishing" class="screen active">
+      <div id="scene" class="scene" data-location="pond">
+        <div class="sun"></div>
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="hills"></div>
+
+        <img class="decor rock-back" src="assets/decor/background_rock_a.png" alt="">
+        <img class="decor rock-back2" src="assets/decor/background_rock_b.png" alt="">
+
+        <div id="ambientFish" class="ambient"></div>
+
+        <img class="decor seaweed s1" src="assets/decor/seaweed_green_a.png" alt="">
+        <img class="decor seaweed s2" src="assets/decor/seaweed_green_b.png" alt="">
+        <img class="decor seaweed s3" src="assets/decor/seaweed_orange_a.png" alt="">
+        <img class="decor seaweed s4" src="assets/decor/seaweed_pink_a.png" alt="">
+        <img class="decor rock r1" src="assets/decor/rock_a.png" alt="">
+        <img class="decor rock r2" src="assets/decor/rock_b.png" alt="">
+        <div class="shore"></div>
+
+        <div id="bobber" class="bobber hidden"><span></span></div>
+        <div id="ripple" class="ripple hidden"></div>
+
+        <div id="jumpWrap" class="jump-wrap hidden">
+          <img id="jumpFish" src="assets/fish/fish_blue.png" alt="Пойманная рыба">
+        </div>
+
+        <div id="biteBanner" class="bite-banner hidden">КЛЮНУЛО! 💨</div>
+
+        <div class="location-badge" id="locationBadge">📍 Пруд у дома</div>
+        <button id="mapQuickBtn" class="map-quick" type="button">🗺️ Карта</button>
+      </div>
+
+      <div class="controls">
+        <button id="castBtn" class="primary-btn" type="button">🎣 Закинуть удочку</button>
+        <button id="reelBtn" class="primary-btn reel-btn hidden" type="button">💨 Тяни!</button>
+        <p id="statusText" class="status">Нажми «Закинуть удочку» и жди поклёвки…</p>
+        <div class="mini-stats">
+          <span>🎣 Поймано: <b id="catchesValue">0</b></span>
+          <span>📖 Рыб в коллекции: <b id="collectionValue">0/18</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== КАРТА ===================== -->
+    <section id="screen-map" class="screen">
+      <div class="screen-head">
+        <h2>Карта путешествий</h2>
+        <p>Современная бумажная карта: выбери метку и отправляйся в новое место.</p>
+      </div>
+
+      <div id="paperMap" class="paper-map">
+        <svg class="map-contours" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-5,30 C20,20 35,38 60,28 S90,18 108,26" />
+          <path d="M-5,55 C25,45 45,62 70,50 S95,42 108,50" />
+          <path d="M-5,80 C30,68 55,86 80,74 S100,66 108,72" />
+          <path d="M15,-5 C25,30 10,60 22,108" />
+          <path d="M55,-5 C48,35 65,70 58,108" />
+          <path d="M85,-5 C78,30 92,65 84,108" />
+        </svg>
+
+        <div class="map-water pond-water"></div>
+        <div class="map-water lake-water"></div>
+        <div class="map-water secret-water"></div>
+        <div class="map-sea"></div>
+        <div class="map-river"></div>
+
+        <svg class="map-routes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path id="route-pond-river" d="M18,76 Q30,64 42,58" />
+          <path id="route-river-lake" d="M42,58 Q54,48 66,44" />
+          <path id="route-lake-pier" d="M66,44 Q78,54 86,68" />
+          <path id="route-river-secret" d="M42,58 Q46,36 52,18" />
+          <path id="route-lake-secret" d="M66,44 Q58,30 52,18" />
+        </svg>
+
+        <div class="compass" aria-hidden="true">
+          <span class="compass-n">С</span>
+          <span class="compass-star">✦</span>
+        </div>
+
+        <div id="mapNodes"></div>
+        <div id="traveler" class="traveler hidden" aria-hidden="true">🧑‍🌾</div>
+      </div>
+
+      <div id="locationInfo" class="location-info"></div>
+    </section>
+
+    <!-- ===================== КОЛЛЕКЦИЯ ===================== -->
+    <section id="screen-collection" class="screen">
+      <div class="screen-head">
+        <h2>Коллекция рыб</h2>
+        <p id="collectionSummary">Поймано видов: 0 из 18</p>
+      </div>
+      <div id="collectionGrid" class="collection-grid"></div>
+      <button id="resetBtn" class="danger-btn" type="button">Сбросить прогресс</button>
+    </section>
+
+    <!-- ===================== СНАСТИ ===================== -->
+    <section id="screen-shop" class="screen">
+      <div class="screen-head">
+        <h2>Магазин снастей</h2>
+        <p>Хорошая удочка чаще приводит к редкой рыбе.</p>
+      </div>
+      <div id="rodList" class="rod-list"></div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Разделы игры">
+    <button type="button" class="tab active" data-screen="fishing"><span>🎣</span>Рыбалка</button>
+    <button type="button" class="tab" data-screen="map"><span>🗺️</span>Карта</button>
+    <button type="button" class="tab" data-screen="collection"><span>📖</span>Коллекция</button>
+    <button type="button" class="tab" data-screen="shop"><span>🛒</span>Снасти</button>
+  </nav>
+
+  <!-- ===================== КАРТОЧКА УЛОВА ===================== -->
+  <div id="catchModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="catchRarity" class="rarity-badge common">Обычная</div>
+      <img id="catchImg" src="assets/fish/fish_blue.png" alt="">
+      <h3 id="catchName">Рыба</h3>
+      <p id="catchDetails"></p>
+      <p id="catchReward" class="catch-reward"></p>
+      <button id="catchCloseBtn" class="primary-btn" type="button">Отлично! 🎉</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
